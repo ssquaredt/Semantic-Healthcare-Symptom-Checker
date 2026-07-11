@@ -1,10 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { loadOntology, fallbackKnowledge } from '../services/ontologyParser';
 
 const OntologyContext = createContext(null);
 
 export function OntologyProvider({ children }) {
-  const [knowledge, setKnowledge] = useState(fallbackKnowledge);
+  const [knowledge, setKnowledge] = useState({ symptoms: [], profiles: [] });
   const [status, setStatus] = useState('loading'); // loading, loaded, fallback
   const [error, setError] = useState(null);
 
@@ -13,10 +12,17 @@ export function OntologyProvider({ children }) {
   
   useEffect(() => {
     async function init() {
-      const result = await loadOntology();
-      setKnowledge(result.data);
-      setStatus(result.status);
-      setError(result.error);
+      try {
+        const response = await fetch('http://localhost:3001/api/ontology');
+        if (!response.ok) throw new Error('Failed to fetch from backend API');
+        const data = await response.json();
+        setKnowledge(data);
+        setStatus('loaded');
+      } catch (err) {
+        console.error("Backend fetch failed, falling back to empty state:", err);
+        setError(err.message);
+        setStatus('fallback');
+      }
     }
     init();
   }, []);
@@ -55,10 +61,10 @@ export function OntologyProvider({ children }) {
   );
 }
 
-export function useOntology() {
+export const useOntology = () => {
   const context = useContext(OntologyContext);
   if (!context) {
     throw new Error('useOntology must be used within an OntologyProvider');
   }
   return context;
-}
+};

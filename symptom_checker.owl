@@ -1,0 +1,461 @@
+<?xml version="1.0"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:sc="http://mmu.edu.my/ontologies/symptom_checker#"
+    xml:base="http://mmu.edu.my/ontologies/symptom_checker"
+    xmlns="http://mmu.edu.my/ontologies/symptom_checker#">
+
+  <owl:Ontology rdf:about="http://mmu.edu.my/ontologies/symptom_checker">
+    <rdfs:label>Semantic Healthcare Symptom Checker Ontology</rdfs:label>
+    <rdfs:comment>Group 56 ontology for RDF/RDFS, SPARQL and OWL inference demonstration.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- Annotation properties -->
+  <owl:AnnotationProperty rdf:about="#hasCategory"/>
+  <owl:AnnotationProperty rdf:about="#hasDisplayName"/>
+  <owl:AnnotationProperty rdf:about="#hasAdvice"/>
+  <owl:AnnotationProperty rdf:about="#hasUrgencyLevel"/>
+  <owl:AnnotationProperty rdf:about="#hasExplanation"/>
+
+  <!-- Object properties -->
+  <owl:ObjectProperty rdf:about="#hasSymptom">
+    <rdfs:label>has symptom</rdfs:label>
+    <rdfs:domain rdf:resource="#Patient"/>
+    <rdfs:range rdf:resource="#Symptom"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#representsDisease">
+    <rdfs:label>represents disease</rdfs:label>
+    <rdfs:domain rdf:resource="#DiseaseProfile"/>
+    <rdfs:range rdf:resource="#Disease"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#requiresSymptom">
+    <rdfs:label>requires symptom</rdfs:label>
+    <rdfs:domain rdf:resource="#DiseaseProfile"/>
+    <rdfs:range rdf:resource="#Symptom"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasPatternClass">
+    <rdfs:label>has OWL pattern class</rdfs:label>
+    <rdfs:domain rdf:resource="#DiseaseProfile"/>
+    <rdfs:range rdf:resource="#PatientAssessment"/>
+  </owl:ObjectProperty>
+
+  <!-- Datatype properties -->
+  <owl:DatatypeProperty rdf:about="#hasDuration">
+    <rdfs:label>has duration</rdfs:label>
+    <rdfs:domain rdf:resource="#Patient"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <!-- Core classes -->
+  <owl:Class rdf:about="#MedicalConcept">
+    <rdfs:label>Medical concept</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Patient">
+    <rdfs:label>Patient</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#MedicalConcept"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Symptom">
+    <rdfs:label>Symptom</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#MedicalConcept"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Disease">
+    <rdfs:label>Disease</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#MedicalConcept"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#DiseaseProfile">
+    <rdfs:label>Disease profile</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#MedicalConcept"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientAssessment">
+    <rdfs:label>Patient assessment pattern</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Patient"/>
+  </owl:Class>
+
+  <!-- Symptoms -->
+  <owl:Class rdf:about="#Fever">
+    <rdfs:label>Fever</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>General</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Cough">
+    <rdfs:label>Cough</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Respiratory</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Fatigue">
+    <rdfs:label>Fatigue</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>General</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#MuscleAche">
+    <rdfs:label>Muscle ache</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>General</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#LossOfTaste">
+    <rdfs:label>Loss of taste</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Neurological</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#SoreThroat">
+    <rdfs:label>Sore throat</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Respiratory</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#RunnyNose">
+    <rdfs:label>Runny nose</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Respiratory</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Sneezing">
+    <rdfs:label>Sneezing</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Respiratory</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Headache">
+    <rdfs:label>Headache</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>General</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#ShortnessOfBreath">
+    <rdfs:label>Shortness of breath</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Respiratory</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#ChestPain">
+    <rdfs:label>Chest pain</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Emergency</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Nausea">
+    <rdfs:label>Nausea</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Digestive</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Diarrhea">
+    <rdfs:label>Diarrhea</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Digestive</sc:hasCategory>
+  </owl:Class>
+
+  <owl:Class rdf:about="#ItchyEyes">
+    <rdfs:label>Itchy eyes</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Symptom"/>
+    <sc:hasCategory>Allergy</sc:hasCategory>
+  </owl:Class>
+
+  <!-- Diseases -->
+  <owl:Class rdf:about="#CommonCold">
+    <rdfs:label>Common cold</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Influenza">
+    <rdfs:label>Influenza</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#COVID19">
+    <rdfs:label>COVID-19</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#StrepThroat">
+    <rdfs:label>Strep throat</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#AllergicRhinitis">
+    <rdfs:label>Allergic rhinitis</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Gastroenteritis">
+    <rdfs:label>Gastroenteritis</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Pneumonia">
+    <rdfs:label>Pneumonia</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Disease"/>
+  </owl:Class>
+
+  <!-- OWL patient assessment patterns -->
+  <owl:Class rdf:about="#PatientWithCommonColdPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Cough"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#RunnyNose"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Sneezing"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithInfluenzaPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fever"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#MuscleAche"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fatigue"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Headache"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithCOVID19Pattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fever"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Cough"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#LossOfTaste"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithStrepThroatPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#SoreThroat"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fever"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Headache"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithAllergicRhinitisPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Sneezing"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#RunnyNose"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#ItchyEyes"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithGastroenteritisPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Nausea"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Diarrhea"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fatigue"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <owl:Class rdf:about="#PatientWithPneumoniaPattern">
+    <rdfs:subClassOf rdf:resource="#PatientAssessment"/>
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="#Patient"/>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Fever"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#Cough"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#ShortnessOfBreath"/></owl:Restriction>
+          <owl:Restriction><owl:onProperty rdf:resource="#hasSymptom"/><owl:someValuesFrom rdf:resource="#ChestPain"/></owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+
+  <!-- Disease profiles used by RDF/SPARQL queries and by the web UI -->
+  <owl:NamedIndividual rdf:about="#CommonCold_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#CommonCold"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithCommonColdPattern"/>
+    <sc:requiresSymptom rdf:resource="#Cough"/>
+    <sc:requiresSymptom rdf:resource="#RunnyNose"/>
+    <sc:requiresSymptom rdf:resource="#Sneezing"/>
+    <sc:hasDisplayName>Common cold</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Low</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Rest, hydration and symptom monitoring are usually appropriate for mild cold-like symptoms.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#Influenza_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#Influenza"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithInfluenzaPattern"/>
+    <sc:requiresSymptom rdf:resource="#Fever"/>
+    <sc:requiresSymptom rdf:resource="#MuscleAche"/>
+    <sc:requiresSymptom rdf:resource="#Fatigue"/>
+    <sc:requiresSymptom rdf:resource="#Headache"/>
+    <sc:hasDisplayName>Influenza</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Medium</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Monitor fever and hydration. Seek clinical support if symptoms worsen or the patient is high risk.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#COVID19_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#COVID19"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithCOVID19Pattern"/>
+    <sc:requiresSymptom rdf:resource="#Fever"/>
+    <sc:requiresSymptom rdf:resource="#Cough"/>
+    <sc:requiresSymptom rdf:resource="#LossOfTaste"/>
+    <sc:hasDisplayName>COVID-19</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Medium</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Consider testing, masking and isolation according to local healthcare guidance.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#StrepThroat_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#StrepThroat"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithStrepThroatPattern"/>
+    <sc:requiresSymptom rdf:resource="#SoreThroat"/>
+    <sc:requiresSymptom rdf:resource="#Fever"/>
+    <sc:requiresSymptom rdf:resource="#Headache"/>
+    <sc:hasDisplayName>Strep throat</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Medium</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Medical evaluation is recommended because bacterial throat infections may need treatment.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#AllergicRhinitis_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#AllergicRhinitis"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithAllergicRhinitisPattern"/>
+    <sc:requiresSymptom rdf:resource="#Sneezing"/>
+    <sc:requiresSymptom rdf:resource="#RunnyNose"/>
+    <sc:requiresSymptom rdf:resource="#ItchyEyes"/>
+    <sc:hasDisplayName>Allergic rhinitis</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Low</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Avoid triggers where possible and monitor whether symptoms appear after exposure.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#Gastroenteritis_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#Gastroenteritis"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithGastroenteritisPattern"/>
+    <sc:requiresSymptom rdf:resource="#Nausea"/>
+    <sc:requiresSymptom rdf:resource="#Diarrhea"/>
+    <sc:requiresSymptom rdf:resource="#Fatigue"/>
+    <sc:hasDisplayName>Gastroenteritis</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>Medium</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Hydration is important. Seek help if there are signs of dehydration or persistent symptoms.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#Pneumonia_Profile">
+    <rdf:type rdf:resource="#DiseaseProfile"/>
+    <sc:representsDisease rdf:resource="#Pneumonia"/>
+    <sc:hasPatternClass rdf:resource="#PatientWithPneumoniaPattern"/>
+    <sc:requiresSymptom rdf:resource="#Fever"/>
+    <sc:requiresSymptom rdf:resource="#Cough"/>
+    <sc:requiresSymptom rdf:resource="#ShortnessOfBreath"/>
+    <sc:requiresSymptom rdf:resource="#ChestPain"/>
+    <sc:hasDisplayName>Pneumonia</sc:hasDisplayName>
+    <sc:hasUrgencyLevel>High</sc:hasUrgencyLevel>
+    <sc:hasAdvice>Shortness of breath or chest pain should be assessed by a healthcare professional promptly.</sc:hasAdvice>
+  </owl:NamedIndividual>
+
+  <!-- Symptom observation individuals for test patients -->
+  <owl:NamedIndividual rdf:about="#Obs_Fever"><rdf:type rdf:resource="#Fever"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Cough"><rdf:type rdf:resource="#Cough"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Fatigue"><rdf:type rdf:resource="#Fatigue"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_MuscleAche"><rdf:type rdf:resource="#MuscleAche"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_LossOfTaste"><rdf:type rdf:resource="#LossOfTaste"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_SoreThroat"><rdf:type rdf:resource="#SoreThroat"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_RunnyNose"><rdf:type rdf:resource="#RunnyNose"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Sneezing"><rdf:type rdf:resource="#Sneezing"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Headache"><rdf:type rdf:resource="#Headache"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_ShortnessOfBreath"><rdf:type rdf:resource="#ShortnessOfBreath"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_ChestPain"><rdf:type rdf:resource="#ChestPain"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Nausea"><rdf:type rdf:resource="#Nausea"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_Diarrhea"><rdf:type rdf:resource="#Diarrhea"/></owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#Obs_ItchyEyes"><rdf:type rdf:resource="#ItchyEyes"/></owl:NamedIndividual>
+
+  <!-- Test patients -->
+  <owl:NamedIndividual rdf:about="#TestPatient_A_CommonCold">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>3-5 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_Cough"/>
+    <sc:hasSymptom rdf:resource="#Obs_RunnyNose"/>
+    <sc:hasSymptom rdf:resource="#Obs_Sneezing"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#TestPatient_B_COVID19">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>1-2 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_Fever"/>
+    <sc:hasSymptom rdf:resource="#Obs_Cough"/>
+    <sc:hasSymptom rdf:resource="#Obs_LossOfTaste"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#TestPatient_C_Influenza">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>3-5 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_Fever"/>
+    <sc:hasSymptom rdf:resource="#Obs_MuscleAche"/>
+    <sc:hasSymptom rdf:resource="#Obs_Fatigue"/>
+    <sc:hasSymptom rdf:resource="#Obs_Headache"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#TestPatient_D_StrepThroat">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>3-5 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_SoreThroat"/>
+    <sc:hasSymptom rdf:resource="#Obs_Fever"/>
+    <sc:hasSymptom rdf:resource="#Obs_Headache"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#TestPatient_E_Allergy">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>More than 5 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_Sneezing"/>
+    <sc:hasSymptom rdf:resource="#Obs_RunnyNose"/>
+    <sc:hasSymptom rdf:resource="#Obs_ItchyEyes"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="#TestPatient_F_Pneumonia">
+    <rdf:type rdf:resource="#Patient"/>
+    <sc:hasDuration>3-5 days</sc:hasDuration>
+    <sc:hasSymptom rdf:resource="#Obs_Fever"/>
+    <sc:hasSymptom rdf:resource="#Obs_Cough"/>
+    <sc:hasSymptom rdf:resource="#Obs_ShortnessOfBreath"/>
+    <sc:hasSymptom rdf:resource="#Obs_ChestPain"/>
+  </owl:NamedIndividual>
+
+</rdf:RDF>

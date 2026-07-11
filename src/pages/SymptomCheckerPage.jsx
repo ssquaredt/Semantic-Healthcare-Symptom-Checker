@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, X, CheckCircle, AlertTriangle, Info, Printer } from 'lucide-react';
+import { Search, X, CheckCircle, AlertTriangle, Info, Printer, Activity } from 'lucide-react';
 import { useOntology } from '../context/OntologyContext';
 
 export default function SymptomCheckerPage() {
@@ -21,31 +21,27 @@ export default function SymptomCheckerPage() {
     );
   }, [knowledge.symptoms, searchTerm]);
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
     const selected = Array.from(selectedSymptoms);
     
-    const analyzedResults = knowledge.profiles.map(profile => {
-      const matched = profile.requiredSymptoms.filter(sym => selectedSymptoms.has(sym));
-      const missing = profile.requiredSymptoms.filter(sym => !selectedSymptoms.has(sym));
-      const score = profile.requiredSymptoms.length ? matched.length / profile.requiredSymptoms.length : 0;
-      
-      return {
-        ...profile,
-        matched,
-        missing,
-        score,
-        inferred: missing.length === 0 && matched.length > 0
-      };
-    })
-    .filter(result => result.score > 0 || selected.length === 0)
-    .sort((a, b) => {
-      if (b.inferred !== a.inferred) return Number(b.inferred) - Number(a.inferred);
-      if (b.score !== a.score) return b.score - a.score;
-      const weight = (u) => ({ High: 3, Medium: 2, Low: 1 }[u] || 0);
-      return weight(b.urgency) - weight(a.urgency);
-    });
+    if (selected.length === 0) {
+      setResults(knowledge.profiles.map(p => ({ ...p, matched: [], missing: p.requiredSymptoms, score: 0, inferred: false })));
+      return;
+    }
 
-    setResults(analyzedResults);
+    try {
+      const response = await fetch('http://localhost:3001/api/sparql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selectedSymptoms: selected })
+      });
+      if (!response.ok) throw new Error('Failed to run semantic query');
+      const data = await response.json();
+      setResults(data.results);
+    } catch (err) {
+      console.error(err);
+      alert("Error contacting semantic backend.");
+    }
   };
 
   const handleClear = () => {
@@ -54,13 +50,149 @@ export default function SymptomCheckerPage() {
     setSearchTerm('');
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   const getSymptomLabel = (id) => {
     const sym = knowledge.symptoms.find(s => s.id === id);
     return sym ? sym.label : id;
+  };
+
+  const handleSave = async () => {
+    if (!results || results.length === 0) return;
+    
+    try {
+      const response = await fetch('http://localhost:3001/api/history', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patient_identifier: patientId,
+          duration: duration,
+          symptoms: Array.from(selectedSymptoms),
+          top_disease_match: results[0].label,
+          match_score: results[0].score
+        })
+      });
+      if (!response.ok) throw new Error('Failed to save history');
+      alert("Patient case saved successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Error saving patient case.");
+    }
+  };
+  const handlePrint = async () => {
+    try {
+      const { jsPDF } = await import('jspdf');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      
+      // Colors
+      const primaryColor = [12, 127, 117];
+      const textColor = [50, 50, 50];
+      const mutedColor = [100, 100, 100];
+      const warningColor = [168, 102, 18];
+      
+      // Header
+      pdf.setFontSize(22);
+      pdf.setTextColor(...primaryColor);
+      pdf.text('Semantic Health Engine', 20, 20);
+      
+      pdf.setFontSize(14);
+      pdf.setTextColor(...mutedColor);
+      pdf.text('Patient Diagnostic Report', 20, 28);
+      
+      // Patient Info
+      pdf.setFontSize(11);
+      pdf.setTextColor(...textColor);
+      pdf.text(`Patient ID: ${patientId || 'N/A'}`, 20, 40);
+      pdf.text(`Duration: ${duration}`, 20, 46);
+      pdf.text(`Date: ${new Date().toLocaleDateString()}`, 20, 52);
+
+      // Line separator
+      pdf.setLineWidth(0.5);
+      pdf.setDrawColor(200, 200, 200);
+      pdf.line(20, 58, 190, 58);
+
+      // Selected Symptoms
+      pdf.setFontSize(14);
+      pdf.setTextColor(...primaryColor);
+      pdf.text('Reported Symptoms:', 20, 70);
+      
+      pdf.setFontSize(11);
+      pdf.setTextColor(...textColor);
+      const selectedArr = Array.from(selectedSymptoms).map(id => {
+        const sym = knowledge.symptoms.find(s => s.id === id);
+        return sym ? sym.label + (sym.weight === 'Major' ? ' (Major)' : '') : id;
+      });
+      pdf.text(selectedArr.length > 0 ? selectedArr.join(', ') : 'None', 20, 78, { maxWidth: 170 });
+
+      // Diagnostic Results
+      pdf.setFontSize(14);
+      pdf.setTextColor(...primaryColor);
+      pdf.text('Diagnostic Suggestions:', 20, 95);
+
+      let yPos = 105;
+      
+      if (!results || results.length === 0) {
+        pdf.setFontSize(11);
+        pdf.setTextColor(...mutedColor);
+        pdf.text('No matching disease profiles found.', 20, yPos);
+      } else {
+        results.slice(0, 5).forEach((result, idx) => {
+          if (yPos > 260) {
+            pdf.addPage();
+            yPos = 20;
+          }
+          
+          // Disease Title and Score
+          pdf.setFontSize(12);
+          pdf.setFont("helvetica", "bold");
+          pdf.setTextColor(...textColor);
+          pdf.text(`${idx + 1}. ${result.label}`, 20, yPos);
+          
+          const scoreText = `Match: ${Math.round(result.score * 100)}%`;
+          pdf.setTextColor(...(result.score === 1 ? primaryColor : warningColor));
+          pdf.text(scoreText, 160, yPos);
+          
+          yPos += 7;
+          
+          // Urgency
+          pdf.setFontSize(10);
+          pdf.setFont("helvetica", "normal");
+          pdf.setTextColor(...mutedColor);
+          pdf.text(`Urgency: ${result.urgency.toUpperCase()}`, 20, yPos);
+          
+          yPos += 7;
+          
+          // Symptoms matched/missing
+          const matchedLabels = result.matched.map(id => getSymptomLabel(id)).join(', ');
+          const missingLabels = result.missing.map(id => getSymptomLabel(id)).join(', ');
+          
+          pdf.setTextColor(...primaryColor);
+          pdf.text(`Matched: ${matchedLabels || 'None'}`, 20, yPos, { maxWidth: 170 });
+          yPos += 6;
+          
+          if (missingLabels) {
+            pdf.setTextColor(...warningColor);
+            pdf.text(`Missing: ${missingLabels}`, 20, yPos, { maxWidth: 170 });
+            yPos += 6;
+          }
+
+          // Advice
+          pdf.setTextColor(...textColor);
+          pdf.text(`Advice: ${result.advice}`, 20, yPos, { maxWidth: 170 });
+          
+          yPos += 12; // Extra space between results
+        });
+      }
+      
+      // Footer
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      pdf.setFontSize(8);
+      pdf.setTextColor(150, 150, 150);
+      pdf.text('Note: This is a semantic reasoning output, not medical advice.', 20, pageHeight - 15);
+      
+      pdf.save(`Patient_${patientId || 'Case'}_Report.pdf`);
+    } catch (err) {
+      console.error(err);
+      alert("Error generating PDF.");
+    }
   };
 
   return (
@@ -76,7 +208,7 @@ export default function SymptomCheckerPage() {
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
           <div className="input-group">
             <label className="input-label">Patient ID</label>
             <input 
@@ -139,7 +271,10 @@ export default function SymptomCheckerPage() {
                   style={{ marginTop: '0.2rem', accentColor: 'var(--primary)' }}
                 />
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{symptom.label}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                    {symptom.label}
+                    {symptom.weight === 'Major' && <span style={{ color: 'var(--warning)', marginLeft: '4px' }}>*</span>}
+                  </span>
                   <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{symptom.category}</span>
                 </div>
               </label>
@@ -162,9 +297,14 @@ export default function SymptomCheckerPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
           <h2>Diagnostic Suggestions</h2>
           {results && (
-            <button className="btn btn-outline" onClick={handlePrint} style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
-              <Printer size={16} /> Export Report
-            </button>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button className="btn btn-outline" onClick={handleSave} style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
+                Save Case
+              </button>
+              <button className="btn btn-outline" onClick={handlePrint} style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
+                <Printer size={16} /> Export Report
+              </button>
+            </div>
           )}
         </div>
 
@@ -179,7 +319,7 @@ export default function SymptomCheckerPage() {
             <p>No matching disease profiles found for the selected symptoms.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div id="results-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '10px', backgroundColor: 'var(--bg-surface)' }}>
             {results.slice(0, 5).map(result => (
               <div key={result.id} style={{ 
                 border: '1px solid var(--line)', 

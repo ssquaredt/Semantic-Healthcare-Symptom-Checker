@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useOntology } from '../context/OntologyContext';
-import { Copy, Check, Terminal, FileCode2, Database } from 'lucide-react';
+import { Copy, Check, Terminal, FileCode2, Database, Network } from 'lucide-react';
+import OntologyGraph from '../components/OntologyGraph';
 
 export default function OntologyTracePage() {
   const { knowledge, selectedSymptoms } = useOntology();
@@ -26,6 +27,15 @@ export default function OntologyTracePage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       
+      {/* Ontology Visual Graph Panel */}
+      <section className="glass-panel" style={{ padding: '2rem' }}>
+        <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+          <Network size={24} color="var(--primary)" />
+          Ontology Graph Visualization
+        </h2>
+        <OntologyGraph />
+      </section>
+
       {/* Semantic Trace Panel */}
       <section className="glass-panel" style={{ padding: '2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
