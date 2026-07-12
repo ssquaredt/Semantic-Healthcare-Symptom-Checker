@@ -1,0 +1,24 @@
+{
+  "name": "symptom-checker-system",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix symptom-checker-app\" \"npm start --prefix symptom-checker-server\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ssquaredt/Semantic-Healthcare-Symptom-Checker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ssquaredt/Semantic-Healthcare-Symptom-Checker/issues"
+  },
+  "homepage": "https://github.com/ssquaredt/Semantic-Healthcare-Symptom-Checker#readme",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
