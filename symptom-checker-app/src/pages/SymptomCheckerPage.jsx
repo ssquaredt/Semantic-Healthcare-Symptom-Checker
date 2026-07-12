@@ -135,7 +135,7 @@ export default function SymptomCheckerPage() {
         pdf.text('No matching disease profiles found.', 20, yPos);
       } else {
         results.slice(0, 5).forEach((result, idx) => {
-          if (yPos > 260) {
+          if (yPos > 220) {
             pdf.addPage();
             yPos = 20;
           }
@@ -176,9 +176,10 @@ export default function SymptomCheckerPage() {
 
           // Advice
           pdf.setTextColor(...textColor);
-          pdf.text(`Advice: ${result.advice}`, 20, yPos, { maxWidth: 170 });
+          const adviceLines = pdf.splitTextToSize(`Advice: ${result.advice}`, 170);
+          pdf.text(adviceLines, 20, yPos);
           
-          yPos += 12; // Extra space between results
+          yPos += (adviceLines.length * 5) + 12; // Extra space between results
         });
       }
       
