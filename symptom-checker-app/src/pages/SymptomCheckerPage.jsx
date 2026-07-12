@@ -30,7 +30,7 @@ export default function SymptomCheckerPage() {
     }
 
     try {
-      const response = await fetch('http://localhost:3001/api/sparql', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/sparql`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ selectedSymptoms: selected })
@@ -59,7 +59,7 @@ export default function SymptomCheckerPage() {
     if (!results || results.length === 0) return;
     
     try {
-      const response = await fetch('http://localhost:3001/api/history', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/history`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

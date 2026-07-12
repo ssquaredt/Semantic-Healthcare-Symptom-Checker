@@ -13,7 +13,7 @@ export function OntologyProvider({ children }) {
   useEffect(() => {
     async function init() {
       try {
-        const response = await fetch('http://localhost:3001/api/ontology');
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/ontology`);
         if (!response.ok) throw new Error('Failed to fetch from backend API');
         const data = await response.json();
         setKnowledge(data);

@@ -11,7 +11,7 @@ export default function DashboardPage() {
   useEffect(() => {
     async function fetchHistory() {
       try {
-        const response = await fetch('http://localhost:3001/api/history');
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/history`);
         if (response.ok) {
           const data = await response.json();
           setHistory(data);
