@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import { Activity, Stethoscope, BookOpen, Moon, Sun } from 'lucide-react';
 import { OntologyProvider } from './context/OntologyContext';
 import DashboardPage from './pages/DashboardPage';
@@ -58,6 +59,7 @@ function App() {
             <Route path="/trace" element={<OntologyTracePage />} />
           </Routes>
         </main>
+        <Toaster position="top-right" />
       </Router>
     </OntologyProvider>
   );

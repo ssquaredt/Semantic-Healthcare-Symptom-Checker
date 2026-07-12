@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X, CheckCircle, AlertTriangle, Info, Printer, Activity } from 'lucide-react';
 import { useOntology } from '../context/OntologyContext';
+import toast from 'react-hot-toast';
 
 export default function SymptomCheckerPage() {
   const { knowledge, selectedSymptoms, toggleSymptom, clearSymptoms } = useOntology();
@@ -40,7 +41,7 @@ export default function SymptomCheckerPage() {
       setResults(data.results);
     } catch (err) {
       console.error(err);
-      alert("Error contacting semantic backend.");
+      toast.error("Error contacting semantic backend.");
     }
   };
 
@@ -71,10 +72,10 @@ export default function SymptomCheckerPage() {
         })
       });
       if (!response.ok) throw new Error('Failed to save history');
-      alert("Patient case saved successfully!");
+      toast.success("Patient case saved successfully!");
     } catch (err) {
       console.error(err);
-      alert("Error saving patient case.");
+      toast.error("Error saving patient case.");
     }
   };
   const handlePrint = async () => {
@@ -192,7 +193,7 @@ export default function SymptomCheckerPage() {
       pdf.save(`Patient_${patientId || 'Case'}_Report.pdf`);
     } catch (err) {
       console.error(err);
-      alert("Error generating PDF.");
+      toast.error("Error generating PDF.");
     }
   };
 
